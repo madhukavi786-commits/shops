@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Om Sakthi Motors - Electric Scooter Management</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="authPage" class="page active">
+      <div class="card auth-card">
+        <h2>Om Sakthi Motors</h2>
+        <div id="authSwitch">
+          <button id="showLogin" class="btn">Login</button>
+          <button id="showSignup" class="btn">Signup</button>
+        </div>
+        <form id="loginForm" class="form">
+          <label>Username</label>
+          <input id="loginUsername" type="text" required />
+          <label>Password</label>
+          <input id="loginPassword" type="password" required />
+          <button type="submit" class="btn primary">Login</button>
+          <p id="loginError" class="error"></p>
+        </form>
+        <form id="signupForm" class="form hidden">
+          <label>Username</label>
+          <input id="signupUsername" type="text" required />
+          <label>Password</label>
+          <input id="signupPassword" type="password" required />
+          <button type="submit" class="btn primary">Signup</button>
+          <p id="signupError" class="error"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="mainApp" class="page hidden">
+      <aside class="sidebar">
+        <h2>Om Sakthi Motors</h2>
+        <nav>
+          <button class="nav-btn" data-view="dashboard">Dashboard</button>
+          <button class="nav-btn" data-view="orders">Company Orders</button>
+          <button class="nav-btn" data-view="stock">Stock</button>
+          <button class="nav-btn" data-view="sales">Sales</button>
+          <button class="nav-btn" data-view="customers">Customers</button>
+          <button class="nav-btn" data-view="reports">Reports</button>
+          <button class="nav-btn" data-view="attendance">Attendance</button>
+        </nav>
+        <button id="logoutBtn" class="btn danger">Logout</button>
+      </aside>
+      <main class="content">
+
+        <section id="dashboard" class="tab active">
+          <h1>Dashboard</h1>
+          <div class="cards">
+            <div class="card stat-card"><h3>Total Orders</h3><p id="totalOrders">0</p></div>
+            <div class="card stat-card"><h3>Total Sales Amount</h3><p id="totalSalesAmount">₹0</p></div>
+            <div class="card stat-card"><h3>Total Customers</h3><p id="totalCustomers">0</p></div>
+            <div class="card stat-card"><h3>Available Stock</h3><p id="availableStock">0</p></div>
+          </div>
+          <div class="report-previews">
+            <div class="card">
+              <h3>Today’s Sales</h3>
+              <p id="todaySales">₹0</p>
+            </div>
+            <div class="card">
+              <h3>Total Revenue</h3>
+              <p id="totalRevenue">₹0</p>
+            </div>
+            <div class="card">
+              <h3>Total Company Orders</h3>
+              <p id="totalCompanyOrders">0</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="orders" class="tab hidden">
+          <h1>Company Orders</h1>
+          <form id="orderForm" class="form-inline">
+            <div><label>Scooter Model</label><input id="orderModel" required /></div>
+            <div><label>Quantity</label><input id="orderQty" type="number" min="1" value="1" required /></div>
+            <div><label>Price/unit</label><input id="orderPrice" type="number" min="1" value="1" required /></div>
+            <div><label>Paid</label><input id="orderPaid" type="number" min="0" value="0" required /></div>
+            <div><label>Date</label><input id="orderDate" type="date" required /></div>
+            <button type="submit" class="btn primary">Add Order</button>
+            <p id="orderMessage" class="success"></p>
+          </form>
+          <table>
+            <thead><tr><th>#</th><th>Model</th><th>Qty</th><th>Price/unit</th><th>Total</th><th>Paid</th><th>Balance</th><th>Date</th></tr></thead>
+            <tbody id="orderTable"></tbody>
+          </table>
+        </section>
+
+        <section id="stock" class="tab hidden">
+          <h1>Inventory Stock</h1>
+          <table>
+            <thead><tr><th>#</th><th>Model</th><th>Available Qty</th></tr></thead>
+            <tbody id="stockTable"></tbody>
+          </table>
+        </section>
+
+        <section id="sales" class="tab hidden">
+          <h1>Sales</h1>
+          <form id="salesForm" class="form-inline">
+            <div><label>Customer Name</label><input id="saleCustomer" required /></div>
+            <div><label>Scooter Model</label><select id="saleModel" required></select></div>
+            <div><label>Amount</label><input id="saleAmount" type="number" min="1" value="1" required /></div>
+            <div><label>Date</label><input id="saleDate" type="date" required /></div>
+            <button type="submit" class="btn primary">Add Sale</button>
+            <p id="salesMessage" class="success"></p>
+          </form>
+          <table>
+            <thead><tr><th>#</th><th>Customer</th><th>Model</th><th>Amount</th><th>Date</th></tr></thead>
+            <tbody id="salesTable"></tbody>
+          </table>
+        </section>
+
+        <section id="customers" class="tab hidden">
+          <h1>Customers</h1>
+          <table>
+            <thead><tr><th>#</th><th>Name</th><th>Model</th><th>Amount</th><th>Date</th></tr></thead>
+            <tbody id="customerTable"></tbody>
+          </table>
+        </section>
+
+        <section id="reports" class="tab hidden">
+          <h1>Reports</h1>
+          <form id="reportFilter" class="form-inline">
+            <div><label>From</label><input id="reportFrom" type="date" required /></div>
+            <div><label>To</label><input id="reportTo" type="date" required /></div>
+            <button type="submit" class="btn">Filter</button>
+          </form>
+          <div class="cards">
+            <div class="card"><h3>Sales in Range</h3><p id="filteredSales">₹0</p></div>
+            <div class="card"><h3>Orders in Range</h3><p id="filteredOrders">0</p></div>
+            <div class="card"><h3>Customers in Range</h3><p id="filteredCustomers">0</p></div>
+          </div>
+        </section>
+
+        <section id="attendance" class="tab hidden">
+          <h1>Staff Attendance</h1>
+          <form id="attendanceForm" class="form-inline">
+            <div><label>Name</label><input id="attName" required /></div>
+            <div><label>Date</label><input id="attDate" type="date" required /></div>
+            <div><label>Status</label><select id="attStatus"><option value="Present">Present</option><option value="Absent">Absent</option></select></div>
+            <button type="submit" class="btn primary">Save</button>
+            <p id="attMessage" class="success"></p>
+          </form>
+          <table>
+            <thead><tr><th>#</th><th>Name</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody id="attTable"></tbody>
+          </table>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
